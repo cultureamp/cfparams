@@ -36,42 +36,10 @@ func main() {
 	flag.BoolVar(&input.NoPrevious, "no-previous", false, "Disable UsePreviousValue, fail if a parameter has no default and is not specified")
 	flag.Parse()
 
-	if tagFile != "" {
-		data, err := os.ReadFile(tagFile)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "cannot read tags file: %s\n", tplFile)
-			os.Exit(1)
-		}
-		input.TagsBody = data
-	} else if tplFile != "" {
-		data, err := os.ReadFile(tplFile)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "cannot read CloudFormation template: %s\n", tplFile)
-			os.Exit(1)
-		}
-		input.TemplateBody = data
-	} else {
-		fmt.Fprintf(os.Stderr, "CloudFormation template or tags file required\n")
-		fmt.Fprintf(os.Stderr, "    e.g: --template=cloudformation.yaml\n")
-		fmt.Fprintf(os.Stderr, "    e.g: --tags=tags-foo.yaml\n")
-		os.Exit(1)
-	}
-
-	if paramFile != "" {
-		data, err := os.ReadFile(paramFile)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "cannot read parameters file: %s\n", paramFile)
-			os.Exit(1)
-		}
-		input.ParametersYAML = data
-	}
-
-	// remaining positional args
 	input.ParametersCLI = flag.Args()
-
-	j, err := getJsonForInput(input)
+	j, err := jsonFromFiles(input, tplFile, paramFile, tagFile)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %s\n", err)
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 
@@ -86,6 +54,39 @@ func main() {
 		fmt.Fprintf(os.Stderr, "error: %s\n", err)
 		os.Exit(1)
 	}
+}
+
+func jsonFromFiles(input *Input, tplFile, paramFile, tagFile string) ([]byte, error) {
+	switch {
+	case tagFile != "":
+		data, err := os.ReadFile(tagFile)
+		if err != nil {
+			return nil, fmt.Errorf("cannot read tags file: %s", tagFile)
+		}
+		input.TagsBody = data
+	case tplFile != "":
+		data, err := os.ReadFile(tplFile)
+		if err != nil {
+			return nil, fmt.Errorf("cannot read CloudFormation template: %s", tplFile)
+		}
+		input.TemplateBody = data
+	default:
+		return nil, fmt.Errorf("CloudFormation template or tags file required\n    e.g: --template=cloudformation.yaml\n    e.g: --tags=tags-foo.yaml")
+	}
+
+	if paramFile != "" {
+		data, err := os.ReadFile(paramFile)
+		if err != nil {
+			return nil, fmt.Errorf("cannot read parameters file: %s", paramFile)
+		}
+		input.ParametersYAML = data
+	}
+
+	j, err := getJsonForInput(input)
+	if err != nil {
+		return nil, fmt.Errorf("error: %w", err)
+	}
+	return j, nil
 }
 
 func getJsonForInput(input *Input) ([]byte, error) {

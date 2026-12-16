@@ -1,6 +1,9 @@
 name: Tests
 
-on: [push]
+on:
+  pull_request:
+  push:
+    branches: [main]
 
 jobs:
   test:
@@ -22,6 +25,15 @@ jobs:
 
           go test -mod=readonly -coverprofile=build/cover.out ./...
           go tool cover -html=build/cover.out -o build/coverage.html
+
+      - name: Check Go coverage
+        run: |
+          go tool cover -func=build/cover.out | tee build/coverage.txt
+          awk '/^total:/ {printf "Go statement coverage: %s (minimum 65%%)\n", $NF}' \
+            build/coverage.txt >> "$GITHUB_STEP_SUMMARY"
+          # Medium risk: catalog-info.yaml has no asset-criticality tag.
+          awk 'NR > 1 {total += $2; if ($3 > 0) covered += $2}
+               END {exit !(total > 0 && 100 * covered >= 65 * total)}' build/cover.out
 
   lint:
     runs-on: ubuntu-latest
