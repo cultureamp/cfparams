@@ -11,7 +11,7 @@ services:
       - RELEASE_EMAIL
 
   goreleaser:
-    image: goreleaser/goreleaser:v2.16.0
+    image: goreleaser/goreleaser:v2.20.6
     volumes:
       - .:/workspace
     working_dir: /workspace
@@ -20,3 +20,6 @@ services:
       - GITHUB_HOMEBREW_TAP_TOKEN
       - RELEASE_USERNAME
       - RELEASE_EMAIL
+      # The image pins GOTOOLCHAIN=local with its bundled Go, which breaks
+      # the release whenever go.mod requires a newer Go than the image ships.
+      - GOTOOLCHAIN=auto
