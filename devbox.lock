@@ -165,41 +165,41 @@
         }
       }
     },
-    "trufflehog@3.95.9": {
-      "last_modified": "2026-07-23T05:10:05Z",
-      "resolved": "github:NixOS/nixpkgs/7525d999cd850b9a488817abc89c75dc733acf17#trufflehog",
+    "trufflehog@3.100.2": {
+      "last_modified": "2026-12-24T13:03:40Z",
+      "resolved": "github:NixOS/nixpkgs/c6886d43ba48ee635b6fdd0959ce725b4d72efd2#trufflehog",
       "source": "devbox-search",
-      "version": "3.95.9",
+      "version": "3.100.2",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/0mdk7qw5rmk5k2nh0irsisq8df2b86xq-trufflehog-3.95.9",
+              "path": "/nix/store/452g8i4xaw9rf4zpxxbpihk20ax0c2w4-trufflehog-3.100.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/0mdk7qw5rmk5k2nh0irsisq8df2b86xq-trufflehog-3.95.9"
+          "store_path": "/nix/store/452g8i4xaw9rf4zpxxbpihk20ax0c2w4-trufflehog-3.100.2"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/8xjd442zigwh3vqh4svidi17lzi992w3-trufflehog-3.95.9",
+              "path": "/nix/store/p7v8lig37s505vr3vjks5l4xmid1cfq0-trufflehog-3.100.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/8xjd442zigwh3vqh4svidi17lzi992w3-trufflehog-3.95.9"
+          "store_path": "/nix/store/p7v8lig37s505vr3vjks5l4xmid1cfq0-trufflehog-3.100.2"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/qv78xl7kkk99aqvqnaqn5s1sfszzydmk-trufflehog-3.95.9",
+              "path": "/nix/store/8vl9r45fwh8wsl3j824cabi7d1ls6izq-trufflehog-3.100.2",
               "default": true
             }
           ],
-          "store_path": "/nix/store/qv78xl7kkk99aqvqnaqn5s1sfszzydmk-trufflehog-3.95.9"
+          "store_path": "/nix/store/8vl9r45fwh8wsl3j824cabi7d1ls6izq-trufflehog-3.100.2"
         }
       }
     }
